@@ -1,0 +1,19 @@
+steps:
+  # Build the container image
+  - name: 'gcr.io/cloud-builders/docker'
+    args: [
+      'build',
+      '-f', 'deployment/Dockerfile',
+      '-t', 'gcr.io/$PROJECT_ID/$_SERVICE_NAME',
+      '.'
+    ]
+  
+  # Push the container image to Container Registry
+  - name: 'gcr.io/cloud-builders/docker'
+    args: ['push', 'gcr.io/$PROJECT_ID/$_SERVICE_NAME']
+
+substitutions:
+  _SERVICE_NAME: langchain-chatbot
+
+images:
+  - 'gcr.io/$PROJECT_ID/$_SERVICE_NAME'
